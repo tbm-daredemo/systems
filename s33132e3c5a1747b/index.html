@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang='ja'>
+<head><!--daredemo--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src https://script.google.com https://accounts.google.com https://www.google.com"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="dm-stamp" content="63269bde1c96"><script>(function(){document.addEventListener("submit",function(e){e.preventDefault();});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(h.charAt(0)==="#"){e.preventDefault();var t=h.length>1&&document.getElementById(h.slice(1));if(t)t.scrollIntoView();}else if(/^https?:/i.test(h)){a.target="_blank";a.rel="noopener";}});function say(v){var w=window;while(w!==w.parent){w=w.parent;try{w.postMessage({__dmapp:"ready",v:v||0},"*");}catch(x){}}}function text(e){return String(e&&e.message||e||"").replace(/^(?:Exception|Error): */,"");}var URL_="https://script.google.com/macros/s/AKfycbz4ArMjiBBpnNXY00JtkM6pjvMJXTsB9sPCqTUDSdwt7RJcpug-nkKriwCzAhe2-wy7Jw/exec",port=null,frame=null,wait=[],jobs={},n=0,bar=null,timer=0;function open_(){if(port)return;if(frame)frame.remove();frame=document.createElement("iframe");frame.title="接続";frame.style.cssText="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none";frame.src=URL_+"?mode=bridge";(document.body||document.documentElement).appendChild(frame);clearTimeout(timer);timer=setTimeout(ask,8000);}function ask(){if(port||bar||!document.body)return;bar=document.createElement("div");bar.setAttribute("role","alert");bar.style.cssText="position:fixed;z-index:2147483647;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:14px;background:#0055AD;color:#fff;font:700 16px/1.6 sans-serif";var s=document.createElement("span"),b=document.createElement("button");s.textContent="はじめに、Googleの許可が必要です。";b.type="button";b.textContent="許可する";b.style.cssText="min-height:44px;padding:0 20px;border:0;border-radius:4px;background:#fff;color:#0055AD;font:700 16px sans-serif;cursor:pointer";b.onclick=function(){s.textContent="開いたタブで許可したら、この画面に戻ってください。";window.open(URL_,"_blank");};bar.appendChild(s);bar.appendChild(b);document.body.appendChild(bar);}function back(){if(!port&&bar&&!document.hidden)open_();}document.addEventListener("visibilitychange",back);window.addEventListener("focus",back);window.addEventListener("message",function(e){var d=e.data;if(port||!d||d.__dmapp!=="port"||!e.ports[0]||!frame||!/^https:\/\/[\w-]+\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin))return;var s=e.source,mine=false;for(var i=0;s&&i<8;i++){if(s===frame.contentWindow){mine=true;break;}if(s===s.parent)break;s=s.parent;}if(!mine)return;port=e.ports[0];clearTimeout(timer);if(bar){bar.remove();bar=null;}port.onmessage=function(ev){var m=ev.data||{},j=jobs[m.id];if(!j)return;delete jobs[m.id];m.ok?j[0](m.data?JSON.parse(m.data):null):j[1](new Error(text(m.error)));};wait.splice(0).forEach(function(m){port.postMessage(m);});say();});window.callServer=function(name){var a=[].slice.call(arguments,1);return new Promise(function(ok,ng){var m={id:++n,name:name,args:JSON.stringify(a)};jobs[m.id]=[ok,ng];if(port)port.postMessage(m);else wait.push(m);});};if(document.body)open_();else document.addEventListener("DOMContentLoaded",open_);})();</script><!--/daredemo-->
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>研修作成支援</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#1c2733;font:15px/1.6 'Hiragino Sans','Noto Sans JP','Yu Gothic UI',sans-serif}
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid #d5dce3;padding:8px 16px}
+main{max-width:1280px;margin:0 auto;padding:16px}
+main[inert]{opacity:.55}
+h1{font-size:19px;margin:0;overflow-wrap:anywhere}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:0 0 6px}
+p{margin:0 0 10px}a{color:#1558b0}
+.panel{background:#fff;border:1px solid #d5dce3;border-radius:6px;padding:16px;margin-bottom:14px}
+button,.lk{font:inherit;font-size:14px;min-height:36px;padding:5px 12px;border:1px solid #9aa8b5;border-radius:5px;background:#fff;color:#1c2733;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.lk:hover{background:#eef3f8}
+button.main{background:#1558b0;border-color:#1558b0;color:#fff}button.main:hover{background:#0f4691}
+button.txt{border:0;background:none;color:#1558b0;padding:2px 0;text-align:left;font-size:15px;font-weight:600;text-decoration:underline;overflow-wrap:anywhere}
+button.on{background:#e3edf9;border-color:#1558b0;color:#0f4691;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7fb0ea;outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.end{margin-top:12px}.sp{flex:1}
+.steps{display:flex;gap:4px;overflow-x:auto;margin:10px 0 14px;padding:3px}.steps button{white-space:nowrap}
+input,textarea,select{font:inherit;width:100%;padding:7px 9px;border:1px solid #9aa8b5;border-radius:5px;background:#fff;color:#1c2733}
+input[type=checkbox]{width:18px;height:18px;flex:none;margin:3px 0}
+textarea{resize:vertical;min-height:76px}input:disabled,textarea:disabled{background:#f1f3f5;color:#33414e}
+.f{display:block;margin-bottom:12px}.f>span{display:block;font-size:13px;font-weight:600}.f em{font-style:normal;color:#a52a1a;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.ck{display:flex;gap:8px;align-items:flex-start;margin:4px 0;overflow-wrap:anywhere}
+.err{display:block;color:#a52a1a;font-size:13px}.sub{color:#4a5866;font-size:13px}
+.item{border-top:1px solid #d5dce3;padding:12px 0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:4px;background:#e7ebef;white-space:nowrap}
+.tag.go{background:#e3edf9;color:#0f4691}.tag.ng{background:#fbe6e2;color:#8c2114}.tag.ok{background:#e0f1e6;color:#1b5e34}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid #d5dce3;overflow-wrap:anywhere}th{font-size:13px;color:#4a5866;white-space:nowrap}
+#note{position:sticky;top:0;z-index:5}.note{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 16px;border-bottom:1px solid #d5dce3;background:#e3edf9}.note span{flex:1;min-width:200px}.note.err{background:#fbe6e2;color:#5e170e;font-size:15px}.note.warn{background:#fdf1d3}.note.ok{background:#e0f1e6}
+.edit{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;gap:14px;align-items:start}
+.pages button{display:block;width:100%;text-align:left;margin-bottom:5px;overflow-wrap:anywhere}
+.ref{border-top:1px solid #d5dce3;padding:10px 0;overflow-wrap:anywhere}.ref p,.pre{white-space:pre-wrap}
+ul{margin:0;padding-left:20px}dialog{width:min(760px,94vw);max-height:88vh;border:1px solid #9aa8b5;border-radius:8px;padding:18px;color:inherit}
+@media(max-width:1000px){.edit{grid-template-columns:180px minmax(0,1fr)}.edit>.refs{grid-column:1/-1}}
+@media(max-width:560px){main{padding:10px}.panel{padding:12px}.grid,.edit{grid-template-columns:minmax(0,1fr)}
+.cards thead{display:none}.cards,.cards tbody,.cards tr,.cards td{display:block;width:100%}.cards tr{border:1px solid #d5dce3;border-radius:6px;margin-bottom:10px;padding:6px}.cards td{border:0;padding:4px 6px}.cards td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#4a5866}}
+</style>
+</head>
+<body>
+<header><h1>研修作成支援</h1><nav class='row' id='top' aria-label='メニュー'></nav></header>
+<div id='note' role='status' aria-live='polite'></div>
+<main id='main'></main>
+<dialog id='dlg' aria-label='台本'></dialog>
+<script>
+const S={view:'list',cases:[],cfg:{},c:null,dirty:false,busy:false,fs:'現行の案件',q:'',mode:'outline',answer:''};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const STEPS=[['req','要件・参考情報'],['gen','原稿の生成'],['draft','原稿の確認'],['appr','承認'],['video','動画'],['guide','研修案内'],['work','作業時間']];
+const STATUS=['下書き','原稿確認中','原稿確認済み','資料出力済み','承認待ち','差し戻し','再承認必要','承認済み','動画登録済み','案内済み'];
+const NEXT={'下書き':'req','原稿確認中':'draft','原稿確認済み':'draft','承認済み':'video','動画登録済み':'guide','案内済み':'work'};
+const esc=s=>String(s==null?'':s).replace(/[&<>'\x22]/g,x=>'&#'+x.charCodeAt(0)+';');
+const btn=(a,t,x='',k='')=>`<button type='button' class='${k}' data-a='${a}' data-x='${esc(x)}'>${esc(t)}</button>`;
+const link=(u,t,k='')=>/^https?:\/\//.test(u||'')?`<a class='${k}' href='${esc(u)}' target='_blank' rel='noopener noreferrer'>${esc(t)}</a>`:'';
+const er=k=>`<small class='err' data-err='${k}'></small>`;
+const tag=s=>`<span class='tag ${['差し戻し','再承認必要'].includes(s)?'ng':['承認済み','案内済み'].includes(s)?'ok':'go'}'>${esc(s)}</span>`;
+const jp=s=>String(s||'').replace(/-/g,'/');
+const loc=s=>String(s||'').replace(' ','T');
+function note(kind,text,extra=''){$('#note').innerHTML=text?`<div class='note ${kind}'><span>${esc(text)}</span>${extra}${kind==='wait'?'':btn('closeNote','閉じる')}</div>`:'';}
+async function call(name,arg={}){
+  if(S.busy)return null;
+  S.busy=true;$('#main').inert=true;note('wait',name==='createSlides'?'資料と台本を作っています。1分ほどかかることがあります。':'処理しています…');
+  try{const r=await callServer(name,arg);note();return r;}
+  catch(e){note('err',(e&&e.message)||'処理できませんでした。通信の状態を確かめてください。',btn('retry','もう一度試す')+(S.c?btn('reload','最新を読み込む（入力中の内容は消えます）'):''));return null;}
+  finally{S.busy=false;$('#main').inert=false;}
+}
+function setCase(c){Object.assign(S,{c,old:null,form:null,page:null,prompt:null,answer:'',preview:null,problems:null,dirty:false,del:null});}
+function showErrors(list){
+  $$('[data-err]').forEach(x=>x.textContent='');
+  let first=null;
+  list.forEach(e=>{const x=$(`[data-err='${e.key}']`);if(x){x.textContent=e.msg;first=first||x;}});
+  note('err','入力を確かめてください。'+list[0].msg);
+  if(first){first.scrollIntoView({block:'center'});const p=first.parentElement.querySelector('input,textarea,select');if(p)p.focus({preventScroll:true});}
+}
+async function mut(name,arg={},view){
+  const r=await call(name,{id:S.c.id,rev:S.c.rev,...arg});
+  if(!r)return null;
+  if(r.errors){showErrors(r.errors);return null;}
+  S.c=r.c;S.old=null;S.form=null;S.dirty=false;S.del=null;S.problems=r.problems||null;
+  if(r.page)S.page=r.page;
+  if(view&&!r.warn&&!r.problems)S.view=view;
+  render();
+  if(r.warn)note('warn',r.warn);else if(r.msg)note('ok',r.msg);
+  return r;
+}
+function render(){
+  const inCase=!['list','stats'].includes(S.view);
+  $('#top').innerHTML=btn('list','案件一覧','',S.view==='list'?'on':'')+btn('stats','作業時間の実績','',S.view==='stats'?'on':'');
+  let h='';
+  if(inCase){
+    const c=S.c;
+    h=`<div class='row'><h1>${c?esc(c.name):'新しい案件'}</h1>${c?tag(c.status)+`<span class='sub'>${c.version?'第'+c.version+'版':'原稿なし'}</span>`:''}</div>`;
+    h+=c?`<nav class='steps' aria-label='工程'>${STEPS.map(s=>btn('step',s[1],s[0],S.view===s[0]?'on':'')).join('')}</nav>`:'<br>';
+  }
+  $('#main').innerHTML=h+V[S.view]();
+  if(S.view==='list')drawRows();
+}
+const locked=()=>`<div class='panel'><p>この版は資料を作成済みです。直すときは、新しい版を作ります。前の版と承認の記録は残ります。</p>${btn('revise','新しい版を作って直す')}</div>`;
+const chk=(id,t,on)=>`<label class='ck'><input type='checkbox' id='${id}' ${on?'checked':''}><span>${esc(t)}</span></label>`;
+const fld=(t,html,k,req)=>`<label class='f'><span>${t}${req?' <em>必須</em>':''}</span>${html}${k?er(k):''}</label>`;
+const V={
+  list(){return `<div class='panel'><div class='row'><h2>案件一覧</h2><span class='sp'></span>${btn('newCase','新規作成','','main')}</div>
+<div class='grid'>${fld('状態',`<select id='fs'>${['現行の案件','すべて',...STATUS].map(s=>`<option ${s===S.fs?'selected':''}>${s}</option>`).join('')}</select>`)}${fld('研修名で探す',`<input id='fq' type='search' value='${esc(S.q)}'>`)}</div>
+<p class='sub' id='cnt'></p><div id='rows'></div></div>`;},
+  stats(){
+    const t=S.stats;
+    if(!t)return `<div class='panel'><p>実績を準備しています。</p></div>`;
+    return `<div class='panel'><h2>作業時間の実績</h2>${t.count?`<p>確定した${t.count}件の平均は <b>${t.avg}分</b>。基準${t.base}分からの削減率は <b>${t.rate}%</b>、目標${t.target}分との差は ${t.avg-t.target>0?'+':''}${t.avg-t.target}分です。</p>`:`<p>全工程の時間がそろった案内済みの案件は、まだありません。</p>`}
+${t.list.length?`<table class='cards'><thead><tr><th>研修名</th><th>合計</th><th>削減率</th><th>扱い</th></tr></thead><tbody>${t.list.map(x=>`<tr><td>${btn('openWork',x.name,x.id,'txt')}</td><td data-l='合計'>${x.total}分</td><td data-l='削減率'>${x.missing.length?'未確定':x.rate+'%'}</td><td data-l='扱い'>${x.missing.length?`<span class='tag'>暫定</span> <span class='sub'>未入力：${esc(x.missing.join('、'))}</span>`:`<span class='tag ok'>確定</span>`}</td></tr>`).join('')}</tbody></table>`:'<p>案内済みの案件がありません。</p>'}</div>`;
+  },
+  req(){
+    if(!S.form)S.form=toForm(S.c);
+    const f=S.form,ro=S.c&&!S.c.editable,d=ro?'disabled':'';
+    const inp=(k,ph='')=>`<input data-k='${k}' value='${esc(f.fields[k])}' placeholder='${esc(ph)}' ${d}>`;
+    const area=k=>`<textarea data-k='${k}' ${d}>${esc(f.fields[k])}</textarea>`;
+    return `${ro?locked():''}<div data-d><div class='panel'><h2>研修の要件</h2>
+${fld('研修名',inp('name','例：AIリテラシー講習'),'name',true)}${fld('上司からの指示内容',area('order'))}
+<div class='grid'>${fld('教育テーマ',inp('theme','例：AIの使い方'),'theme')}${fld('対象者',inp('target','例：新卒社員'),'target')}${fld('教育目的',area('purpose'),'purpose')}${fld('到達目標',area('goal'))}</div></div>
+<div class='panel'><h2>教える項目（${f.items.length}件）</h2>${f.items.map((x,i)=>`<div class='item' data-item='${i}'><div class='grid'>${fld('項目名 '+esc(x.id||''),`<input data-p='title' value='${esc(x.title)}' ${d}>`,'item.'+i)}${fld('補足説明',`<input data-p='note' value='${esc(x.note)}' ${d}>`)}</div>
+<div class='row'><label class='ck'><input type='checkbox' data-p='required' ${x.required?'checked':''} ${d}><span>必須</span></label>${ro?'':`<span class='sp'></span>${i?btn('itemUp','上へ',i):''}${i<f.items.length-1?btn('itemDown','下へ',i):''}${btn('itemDel','削除',i)}`}</div></div>`).join('')||'<p>まだ項目がありません。</p>'}${ro?'':btn('itemAdd','項目追加')}</div>
+<div class='panel'><h2>参考情報（${f.refs.length}件）</h2><p class='sub'>調べた内容を抜粋して貼り付けてください。URLの先は自動で読みません。</p>${f.refs.map((x,i)=>`<div class='item' data-ref='${i}'><div class='grid'>${fld('出典名 '+esc(x.id||''),`<input data-p='name' value='${esc(x.name)}' ${d}>`,'refname.'+i)}${fld('確認日',`<input type='date' data-p='date' value='${esc(x.date)}' ${d}>`)}</div>${fld('URL',`<input data-p='url' value='${esc(x.url)}' ${d}>`,'refurl.'+i)}${fld('本文の抜粋',`<textarea data-p='excerpt' rows='4' ${d}>${esc(x.excerpt)}</textarea>`,'refexcerpt.'+i)}${ro?'':btn('refDel','この参考情報を削除',i)}</div>`).join('')||'<p>まだ参考情報がありません。</p>'}${ro?'':btn('refAdd','参考情報追加')}</div></div>
+${ro?'':`<div class='panel row'>${btn('saveReq','下書き保存','','main')}${btn('toGen','構成案を作る','outline')}${btn('toGen','資料原稿を作る','draft')}</div>`}`;
+  },
+  gen(){
+    const c=S.c,p=S.prompt;
+    if(!c.editable)return locked();
+    return `<div class='row' style='margin-bottom:12px'>${btn('mode','教育項目の棚卸し','outline',S.mode==='outline'?'on':'')}${btn('mode','資料原稿の生成','draft',S.mode==='draft'?'on':'')}<span class='sub'>教育項目${c.items.length}件、参考情報${c.refs.length}件を使います</span></div>
+<div class='panel'><h2>1. 指示文を会社契約の生成AIに渡す</h2><p class='sub'>この画面から外部のサービスへ、情報を自動で送ることはありません。</p>${!p?'<p>指示文を準備しています。</p>':p.stop?`<p>${esc(p.stop)}</p><div class='row'>${btn('step','要件・参考情報を入力する','req','main')}${p.toOutline?btn('mode','教育項目の棚卸しへ','outline'):''}</div>`:`<textarea id='prompt' rows='10' readonly aria-label='指示文'>${esc(p.text)}</textarea><div class='row end'>${btn('copy','指示文をコピー','prompt','main')}${link(S.cfg.ai,'会社契約の生成AIを開く','lk')}</div>`}</div>
+${p&&p.text?`<div class='panel'><h2>2. 回答を取り込む</h2>${fld('生成AIの回答',`<textarea id='answer' rows='8'>${esc(S.answer)}</textarea>`)}${btn('parse','解析')}<div id='pv'>${preview()}</div></div>`:''}`;
+  },
+  draft(){
+    const c=S.c,d=S.old||c.draft,ro=!c.editable||!!S.old;
+    if(!d.version)return `<div class='panel'><p>原稿はまだありません。生成AIの回答を取り込むと、ここで確認できます。</p>${btn('mode','資料原稿を生成する','draft','main')}</div>`;
+    const dis=ro?'disabled':'',used=new Set(d.pages.flatMap(p=>p.items)),p=d.pages.find(x=>x.id===S.page)||d.pages[0],i=d.pages.indexOf(p);
+    S.page=p?p.id:null;
+    let h=c.versions.length>1?`<div class='row' style='margin-bottom:12px'><span class='sub'>表示する版</span>${c.versions.map(v=>btn('ver','第'+v+'版'+(v===c.version?'（最新）':''),v,v===d.version?'on':'')).join('')}</div>`:'';
+    if(S.old)h+=`<div class='panel'>第${d.version}版の記録です。ここでは変更できません。</div>`;else if(ro)h+=locked();
+    if(S.problems)h+=`<div class='panel'><h2>直すところ（${S.problems.length}件）</h2><ul>${S.problems.map(x=>`<li>${x.page?btn('page',x.msg,x.page,'txt'):esc(x.msg)}</li>`).join('')}</ul></div>`;
+    h+=`<div class='panel'><div class='grid'><div><h3>必須の教育項目</h3>${d.items.filter(x=>x.required).map(x=>`<div class='ck'><span class='tag ${used.has(x.id)?'ok':'ng'}'>${used.has(x.id)?'対応済み':'未対応'}</span><span>${esc(x.title)}</span></div>`).join('')||'<p>必須の項目はありません。</p>'}</div><div><h3>追加で調べること</h3>${d.questions.map(q=>`<div class='item' data-q='${esc(q.id)}'><p>${esc(q.text)}</p><div class='row'><select data-p='done' style='width:110px' aria-label='解消の状態' ${dis}><option>未解消</option><option ${q.done?'selected':''}>解消</option></select><input data-p='note' style='flex:1;min-width:120px;width:auto' value='${esc(q.note)}' placeholder='対応内容' aria-label='対応内容' ${dis}>${ro?'':btn('saveQ','保存',q.id)}</div>${er('q.'+esc(q.id))}</div>`).join('')||'<p>ありません。</p>'}</div></div></div>`;
+    h+=`<div class='edit'><div class='panel pages'><h2>ページ（${d.pages.length}）</h2>${d.pages.map((x,n)=>btn('page',`${n+1}. ${x.title||'（見出しなし）'} ${x.ok?'・確認済み':'・未確認'}`,x.id,x===p?'on':'')).join('')}${ro?'':btn('addPage','ページ追加')}</div>`;
+    if(p){
+      const iid=d.items.map(x=>x.id),rid=d.refs.map(x=>x.id);
+      const checks=(kind,list,sel,ids)=>list.map(x=>[x.id,x.title||x.name]).concat(sel.filter(k=>!ids.includes(k)).map(k=>[k,'未登録です。外してください'])).map(x=>`<label class='ck'><input type='checkbox' data-c='${kind}' value='${esc(x[0])}' ${sel.includes(x[0])?'checked':''} ${dis}><span>${esc(x[0]+' '+x[1])}</span></label>`).join('')||'<p class="sub">登録がありません。</p>';
+      const sorted=[...d.refs].sort((a,b)=>p.refs.includes(b.id)-p.refs.includes(a.id));
+      h+=`<div class='panel' data-d id='pe'><div class='row'><h2>${i+1}ページ目</h2><span class='tag ${p.ok?'ok':''}'>${p.ok?'確認済み':'未確認'}</span></div>
+${fld(`見出し（${S.cfg.title}字まで）`,`<input id='pt' value='${esc(p.title)}' ${dis}>`,'p.title')}${fld(`本文（1行に1項目、${S.cfg.count}個まで、1個${S.cfg.len}字まで）`,`<textarea id='pb' rows='6' ${dis}>${esc(p.bullets.join('\n'))}</textarea>`,'p.bullets')}${fld('読み上げ原稿',`<textarea id='pn' rows='7' ${dis}>${esc(p.narration)}</textarea>`,'p.narration')}
+<div class='grid'><div><h3>対応する教育項目</h3>${checks('items',d.items,p.items,iid)}${er('p.items')}</div><div><h3>出典</h3>${checks('refs',d.refs,p.refs,rid)}${er('p.refs')}</div></div>
+${ro?'':`<div class='row end'>${btn('savePage','保存')}${btn('okPage','内容確認済みにする','','main')}</div><div class='row end'>${i?btn('move','上へ','up'):''}${i<d.pages.length-1?btn('move','下へ','down'):''}${S.del===p.id?`<span>ページと台本を削除しますか</span>${btn('delPage','削除する')}${btn('noDel','やめる')}`:btn('askDel','削除')}</div>`}</div>
+<div class='panel refs'><h2>参考情報</h2>${sorted.map(r=>`<div class='ref'><b>${esc(r.id+' '+r.name)}</b> ${p.refs.includes(r.id)?`<span class='tag go'>このページの出典</span>`:''}<p>${esc(r.excerpt)}</p>${link(r.url,'参照先を開く')}</div>`).join('')||'<p>登録がありません。</p>'}</div>`;
+    }else h+=`<div class='panel'>ページがありません。「ページ追加」で作れます。</div>`;
+    h+=`</div><div class='panel row'>${ro?'':c.status==='原稿確認済み'?btn('make','資料を作成','','main'):btn('confirmDraft','確認完了','','main')}${link(d.url,'資料を開く','lk')}${d.pages.length?btn('script','台本を表示'):''}${!S.old&&d.made?btn('step','承認へ進む','appr'):''}</div>`;
+    return h;
+  },
+  appr(){
+    const c=S.c,d=c.draft;
+    let h='';
+    if(!d.made)h=`<div class='panel'><p>この版の資料はまだありません。原稿の確認を終えて、資料を作成してください。</p>${btn('step','原稿の確認へ','draft','main')}</div>`;
+    else{
+      h=`<div class='panel'><h2>確認してもらう資料</h2><p>第${d.version}版　作成日時：${esc(jp(d.outAt))||'記録なし'}</p><div class='row'>${link(d.url,'資料を開く','lk')}${btn('script','台本を表示')}${d.url?btn('checkFile','資料の変更を調べる'):''}</div><p class='sub' style='margin-top:10px'>文字、台本、配置、画像の変更を調べます。色や書体だけの変更は対象外です。</p></div>`;
+      if(['資料出力済み','再承認必要'].includes(c.status))h+=`<div class='panel'><h2>承認を依頼する</h2>${S.ask?`${fld('依頼文',`<textarea id='reqtext' rows='9' readonly>${esc(c.requestText)}</textarea>`)}<div class='row'>${btn('copy','依頼文をコピー','reqtext')}</div><p style='margin-top:12px'>いつもの連絡方法で上司に送ったら、記録してください。資料は上司が見られるように共有してください。</p>${chk('agreed','資料を開き、原稿と台本の内容に合っていることを確かめた')}${er('agreed')}${btn('requested','依頼済み','','main')}`:btn('ask','承認依頼を準備','','main')}</div>`;
+      if(c.status==='承認待ち')h+=`<div class='panel' data-d><h2>上司の回答を記録する</h2><p class='sub'>この画面で承認するのではなく、上司から受け取った回答を記録します。</p><div class='grid'>${fld('結果',`<select id='rr'><option value=''>選んでください</option><option>承認</option><option>差し戻し</option></select>`,'r.result',true)}${fld('回答日時',`<input id='ra' type='datetime-local'>`,'r.at',true)}</div>${fld('回答の根拠',`<input id='rb' placeholder='例：返信メールの件名と日時'>`,'r.basis',true)}${fld('差し戻しの理由（差し戻しのときは必須）',`<textarea id='rc'></textarea>`,'r.reason')}${btn('result','結果を登録','','main')}</div>`;
+      if(c.status==='承認済み')h+=`<div class='panel'><p>承認を記録済みです。</p>${btn('step','動画作成へ','video','main')}</div>`;
+      h+=`<div class='panel'><p>${c.status==='差し戻し'?'差し戻しの理由を確認し、新しい版で直してください。':'原稿を直す場合は、新しい版を作り、もう一度承認を受けます。'}</p>${btn('revise',c.status==='差し戻し'?'修正版を作成':'新しい版を作って直す','',c.status==='差し戻し'?'main':'')}</div>`;
+    }
+    return h+`<div class='panel'><h2>承認の記録</h2>${c.approvals.length?`<table class='cards'><thead><tr><th>版</th><th>依頼</th><th>回答</th><th>結果</th><th>根拠・理由</th></tr></thead><tbody>${c.approvals.slice().reverse().map(a=>`<tr><td data-l='版'>第${esc(a.version)}版</td><td data-l='依頼'>${esc(jp(a.asked))}</td><td data-l='回答'>${esc(jp(a.answered))||'－'}</td><td data-l='結果'>${esc(a.result||'回答待ち')}</td><td data-l='根拠・理由'>${esc(a.basis)}${a.reason?`<br>理由：${esc(a.reason)}`:''}</td></tr>`).join('')}</tbody></table>`:'<p>まだ記録がありません。</p>'}</div>`;
+  },
+  video(){
+    const c=S.c,d=c.draft,can=['承認済み','動画登録済み'].includes(c.status);
+    if(!can&&c.status!=='案内済み')return `<div class='panel'><p>資料の承認待ちです。承認を記録すると、動画を登録できます。</p>${btn('step','承認の画面へ','appr','main')}</div>`;
+    const a=c.approvals.filter(x=>Number(x.version)===c.version&&x.result==='承認').pop();
+    return `<div class='panel'><h2>承認済みの資料</h2><p>${esc(c.name)}　第${c.version}版　承認日時：${esc(jp(a&&a.answered))||'記録なし'}</p><div class='row'>${link(d.url,'資料を開く','lk')}${d.pages.length?btn('script','台本を表示'):''}${link(S.cfg.videoFolder,'格納先を開く','lk')}</div></div>
+<div class='panel'><h2>動画を作る手順</h2><ol><li>資料と台本を開き、いつもの方法で収録する</li><li>最後まで再生して、資料と内容が合っているか確かめる</li><li>格納先に動画を置き、受講者が見られるように共有する</li><li>動画のURLを下に登録する</li></ol></div>
+${c.video?`<div class='panel'><h2>登録した動画</h2><p>登録日時：${esc(jp(c.video.at))}</p>${link(c.video.url,'動画を開く','lk')}</div>`:''}
+${can?`<div class='panel' data-d><h2>${c.video?'動画を登録し直す':'動画を登録する'}</h2>${fld('動画のURL',`<input id='vu' type='url' placeholder='Googleドライブの共有URL'>`,'',true)}${btn('checkVideo','動画を確認')}<p id='vres' style='margin-top:8px'></p>${chk('v1','承認資料と内容が一致')}${chk('v2','動画を再生確認済み')}${chk('v3','受講者の閲覧権限を確認')}${er('v.checks')}<div class='row end'>${btn('saveVideo','動画を登録','','main')}</div></div>`:''}`;
+  },
+  guide(){
+    const c=S.c,g=c.guide||{},done=c.status==='案内済み';
+    if(!done&&c.status!=='動画登録済み')return `<div class='panel'><p>案内文を作るには、承認済みの資料と動画の登録が必要です。</p>${btn('step','動画の画面へ','video','main')}</div>`;
+    return `${done?`<div class='panel'><p>${tag('案内済み')} 招待を記録した日時：${esc(jp(g.at))}</p><p class='sub'>受講や回答が終わったことを示すものではありません。回答はフォームで確認してください。日時を変えて案内文を作り直すと、招待の記録もやり直しになります。</p></div>`:''}
+<div class='panel' data-d id='gin'><h2>研修の日時と回答フォーム</h2><p>${esc(c.name)}　対象：${esc(c.target)}</p><div class='grid'>${fld('開始日時',`<input id='gs' type='datetime-local' value='${esc(loc(g.start))}'>`,'g.start',true)}${fld('終了日時',`<input id='ge' type='datetime-local' value='${esc(loc(g.end))}'>`,'g.end',true)}</div>${fld('回答フォームのURL',`<input id='gf' type='url' value='${esc(g.form)}'>`,'g.form',true)}${btn('saveGuide',g.text?'案内文を作り直す':'案内文を作成','',g.text?'':'main')}</div>
+${g.text?`<div class='panel' id='gout'><h2>カレンダーで招待する</h2>${fld('案内文',`<textarea id='gt' rows='11' readonly>${esc(g.text)}</textarea>`)}<div class='row'>${btn('copy','案内文をコピー','gt','main')}${link('https://calendar.google.com/calendar/u/0/r/eventedit','カレンダーを開く','lk')}${link(c.videoUrl,'動画を開く','lk')}${link(g.form,'フォームを開く','lk')}</div>${done?'':`<p style='margin-top:12px'>カレンダーで日時と招待先を選び、案内文を説明欄に貼って送信してください。</p>${chk('g1','受講者が動画を見られることを確かめた')}${chk('g2','回答フォームが開くことを確かめた')}${chk('g3','カレンダーで招待を送信した')}${er('g.checks')}<div class='row end'>${btn('invited','招待済みとして記録','','main')}</div>`}</div>`:''}`;
+  },
+  work(){
+    const w=S.c.work;
+    return `<div class='panel'><h2>作業時間</h2><p>${w.missing.length?`<span class='tag'>暫定</span> 合計 <b>${w.total}分</b>　未入力：${esc(w.missing.join('、'))}`:`<span class='tag ok'>全工程入力済み</span> 合計 <b>${w.total}分</b>　基準${w.base}分より${Math.abs(w.diff)}分${w.diff<0?'多い':'少ない'}（削減率${w.rate}%）　目標${w.target}分`}</p><p class='sub'>実際に手を動かした時間を入れます。作業がなかった工程は0、まだの工程は空欄にしてください。承認待ちなどは「待ち時間」に分けます。</p>
+<div data-d><table class='cards'><thead><tr><th>工程</th><th>実作業（分）</th><th>待ち時間（分）</th><th>時間がかかった理由</th></tr></thead><tbody>${w.list.map((x,i)=>`<tr data-w='${i}'><td><b>${esc(x.step)}</b></td><td data-l='実作業（分）'><input data-p='min' inputmode='numeric' value='${esc(x.min)}' aria-label='${esc(x.step)}の実作業時間'>${er('w.'+i)}</td><td data-l='待ち時間（分）'><input data-p='wait' inputmode='numeric' value='${esc(x.wait)}' aria-label='${esc(x.step)}の待ち時間'></td><td data-l='時間がかかった理由'><input data-p='memo' value='${esc(x.memo)}' aria-label='${esc(x.step)}のメモ'></td></tr>`).join('')}</tbody></table></div><div class='row end'>${btn('saveWork','実績保存','','main')}</div></div>`;
+  }
+};
+function drawRows(){
+  const q=S.q.trim().toLowerCase();
+  const list=S.cases.filter(c=>(S.fs==='すべて'||(S.fs==='現行の案件'?c.status!=='案内済み':c.status===S.fs))&&(!q||c.name.toLowerCase().includes(q)));
+  $('#cnt').textContent=`${list.length}件を表示（全${S.cases.length}件）`;
+  $('#rows').innerHTML=list.length?`<table class='cards'><thead><tr><th>研修名</th><th>状態</th><th>資料・動画</th><th>研修日時</th><th>更新</th><th></th></tr></thead><tbody>${list.map(c=>`<tr><td>${btn('open',c.name,c.id,'txt')}<div class='sub'>${esc(c.target)}　${esc(c.id)}</div></td><td data-l='状態'>${tag(c.status)}<div class='sub'>${c.version?'第'+c.version+'版':'原稿なし'}</div></td><td data-l='資料・動画'>${[link(c.slideUrl,'資料'),link(c.videoUrl,'動画')].filter(Boolean).join('　')||'－'}</td><td data-l='研修日時'>${esc(jp(c.start))||'－'}${c.end?`<br>から ${esc(jp(c.end))}`:''}</td><td data-l='更新'>${esc(jp(c.updated))}</td><td>${btn('resume',c.status==='案内済み'?'記録を見る':'作業再開',c.id)}</td></tr>`).join('')}</tbody></table>`:`<p>${S.cases.length?'条件に合う案件はありません。状態か研修名を変えてください。':'案件はまだありません。「新規作成」から登録してください。'}</p>`;
+}
+function preview(){
+  const p=S.preview;
+  if(!p)return '';
+  if(p.errors.length)return `<div class='item'><h3>直すところ（${p.errors.length}件）</h3><ul>${p.errors.map(e=>`<li><b>${esc(e.where)}</b>：${esc(e.fix)}</li>`).join('')}</ul><p class='sub'>回答は残っています。直してから、もう一度「解析」を押してください。</p></div>`;
+  const qs=`<h3>追加で調べること（${p.questions.length}件）</h3>${p.questions.length?`<ul>${p.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:'<p>ありません。</p>'}`;
+  const body=p.mode==='outline'?`<h3>教育項目の候補（${p.items.length}件）</h3><ul>${p.items.map(x=>`<li>${esc(x.title)}${x.required?'（必須）':''}</li>`).join('')}</ul>`:p.pages.map(x=>`<div class='item'><h3>${x.order}. ${esc(x.title)}</h3><ul>${x.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul><p class='pre'>読み上げ：${esc(x.narration)}</p><p class='sub'>教育項目：${esc(x.items.join('、')||'なし')}　出典：${esc(x.refs.join('、')||'なし')}</p></div>`).join('');
+  return `<div class='item'>${p.warnings.length?`<div class='note warn'><ul>${p.warnings.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}${body}<div class='item'>${qs}</div><p class='sub'>まだ保存していません。${p.mode==='outline'?'同じ名前の項目は追加しません。':'今の原稿は残り、新しい版として保存します。'}</p><div class='row'>${btn('importAnswer','取り込み確定','','main')}${btn('cancelPv','キャンセル')}</div></div>`;
+}
+function toForm(c){
+  if(!c)return {id:'K'+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join(''),rev:0,fields:{},items:[{title:'',note:'',required:true}],refs:[]};
+  const {name,order,theme,target,purpose,goal}=c;
+  return {id:c.id,rev:c.rev,fields:{name,order,theme,target,purpose,goal},items:c.items.map(x=>({...x})),refs:c.refs.map(x=>({...x}))};
+}
+function readRow(el){const o={};el.querySelectorAll('[data-p]').forEach(x=>o[x.dataset.p]=x.type==='checkbox'?x.checked:x.value);return o;}
+function readForm(){
+  const f=S.form;
+  $$('[data-k]').forEach(x=>f.fields[x.dataset.k]=x.value);
+  $$('[data-item]').forEach(x=>Object.assign(f.items[x.dataset.item],readRow(x)));
+  $$('[data-ref]').forEach(x=>Object.assign(f.refs[x.dataset.ref],readRow(x)));
+  return f;
+}
+function editForm(fn){readForm();fn(S.form);S.dirty=true;render();}
+async function saveReq(go){
+  const f=readForm();
+  const r=await call('saveCase',{id:f.id,rev:f.rev,isNew:!S.c,fields:f.fields,items:f.items,refs:f.refs,go});
+  if(!r)return false;
+  if(r.errors){showErrors(r.errors);return false;}
+  setCase(r.c);render();note('ok',r.msg);
+  return true;
+}
+async function loadPrompt(mode){
+  if(mode!==S.mode){S.answer='';S.preview=null;}
+  S.mode=mode;S.prompt=null;S.view='gen';render();
+  if(!S.c.editable)return;
+  const r=await call('buildPrompt',{id:S.c.id,mode});
+  if(r){S.prompt=r;render();}
+}
+async function openCase(id,view){
+  const c=await call('getCase',{id});
+  if(!c)return;
+  setCase(c);S.ask=false;S.view=view||NEXT[c.status]||'appr';render();scrollTo(0,0);
+}
+function savePage(confirm){
+  const pick=k=>$$(`[data-c='${k}']:checked`).map(x=>x.value);
+  return mut('savePage',{confirm,page:{id:S.page,title:$('#pt').value,bullets:$('#pb').value,narration:$('#pn').value,items:pick('items'),refs:pick('refs')}});
+}
+const swap=(a,i,j)=>{[a[i],a[j]]=[a[j],a[i]];};
+const on=id=>$('#'+id).checked;
+const A={
+  async list(){const r=await call('init');if(!r)return;S.cases=r.cases;S.cfg=r.cfg;setCase(null);S.view='list';render();},
+  async stats(){const r=await call('getStats');if(!r)return;S.stats=r;setCase(null);S.view='stats';render();},
+  newCase(){setCase(null);S.view='req';render();$(`[data-k='name']`).focus();},
+  open:id=>openCase(id,'req'),
+  resume:id=>openCase(id),
+  openWork:id=>openCase(id,'work'),
+  step(v){S.problems=null;S.old=null;S.form=null;S.ask=false;if(v==='gen')return loadPrompt(S.mode);S.view=v;render();},
+  saveReq:()=>saveReq(false),
+  async toGen(m){if(await saveReq(true))await loadPrompt(m);},
+  itemAdd:()=>editForm(f=>f.items.push({title:'',note:'',required:true})),
+  itemDel:i=>editForm(f=>f.items.splice(+i,1)),
+  itemUp:i=>editForm(f=>swap(f.items,+i,+i-1)),
+  itemDown:i=>editForm(f=>swap(f.items,+i,+i+1)),
+  refAdd:()=>editForm(f=>f.refs.push({name:'',url:'',excerpt:'',date:''})),
+  refDel:i=>editForm(f=>f.refs.splice(+i,1)),
+  mode:m=>loadPrompt(m),
+  async copy(id){
+    const t=$('#'+id);t.focus();t.select();
+    let ok=false;
+    try{await navigator.clipboard.writeText(t.value);ok=true;}catch(e){try{ok=document.execCommand('copy');}catch(e2){ok=false;}}
+    note(ok?'ok':'warn',ok?'コピーしました。':'自動でコピーできませんでした。全文を選んであるので、Ctrl+C（MacはCommand+C）を押してください。');
+  },
+  async parse(){const r=await call('parseAnswer',{id:S.c.id,mode:S.mode,text:S.answer});if(r){S.preview=r;$('#pv').innerHTML=preview();}},
+  cancelPv(){S.preview=null;$('#pv').innerHTML='';note('ok','取り込みをやめました。保存済みの原稿は変わっていません。');},
+  async importAnswer(){const m=S.mode,r=await mut('importAnswer',{mode:m,text:S.answer},m==='outline'?'req':'draft');if(r){S.answer='';S.preview=null;S.page=null;S.prompt=null;}},
+  async ver(v){if(+v===S.c.version){S.old=null;S.page=null;S.problems=null;return render();}const r=await call('getDraft',{id:S.c.id,version:+v});if(r){S.old=r;S.page=null;S.problems=null;render();}},
+  page(id){S.page=id;S.del=null;render();},
+  savePage:()=>savePage(false),
+  okPage:()=>savePage(true),
+  addPage:()=>mut('addPage'),
+  move:d=>mut('movePage',{page:S.page,up:d==='up'}),
+  askDel(){S.del=S.page;render();},
+  noDel(){S.del=null;render();},
+  delPage:()=>mut('deletePage',{page:S.page}),
+  saveQ(id){const x=readRow($(`[data-q='${id}']`));return mut('saveQuestion',{qid:id,done:x.done==='解消',note:x.note});},
+  confirmDraft:()=>mut('confirmDraft'),
+  make:()=>mut('createSlides'),
+  revise:()=>mut('revise',{},'draft'),
+  script(){const d=S.old||S.c.draft;$('#dlg').innerHTML=`<div class='row'><h2>台本　第${d.version}版</h2><span class='sp'></span>${btn('closeDlg','閉じる')}</div>${d.pages.map((p,i)=>`<div class='item'><h3>${i+1}. ${esc(p.title)}</h3><p class='pre'>${esc(p.narration)||'（読み上げ原稿なし）'}</p></div>`).join('')||'<p>台本の記録がありません。</p>'}`;$('#dlg').showModal();},
+  closeDlg(){$('#dlg').close();},
+  ask(){S.ask=true;render();},
+  async requested(){if(await mut('markRequested',{agreed:on('agreed')}))S.ask=false;},
+  checkFile:()=>mut('checkFile'),
+  result:()=>mut('saveResult',{result:$('#rr').value,at:$('#ra').value,basis:$('#rb').value,reason:$('#rc').value}),
+  async checkVideo(){const r=await call('checkVideo',{url:$('#vu').value.trim()});$('#vres').innerHTML=r?`確認できました：${esc(r.name)}　${link(r.url,'開く')}`:'';},
+  saveVideo:()=>mut('saveVideo',{url:$('#vu').value.trim(),same:on('v1'),played:on('v2'),shared:on('v3')},'guide'),
+  saveGuide:()=>mut('saveGuide',{start:$('#gs').value,end:$('#ge').value,form:$('#gf').value}),
+  invited:()=>mut('markInvited',{video:on('g1'),form:on('g2'),sent:on('g3')}),
+  saveWork:()=>mut('saveWork',{list:$$('[data-w]').map(readRow)}),
+  closeNote:()=>note(),
+  retry(){if(S.last)return S.last();},
+  discard(){const p=S.pending;S.pending=null;note();if(p)return p();},
+  reload(){return openCase(S.c.id,S.view==='gen'?'req':S.view);}
+};
+const META=['closeNote','retry','discard','reload','closeDlg'];
+const GUARD=['list','stats','newCase','step','mode','ver','page','addPage','move','askDel','saveQ','confirmDraft','make','revise','checkFile'];
+function fire(a,x){
+  const go=()=>{if(!META.includes(a))S.last=()=>A[a](x);return A[a](x);};
+  if(S.dirty&&GUARD.includes(a)){S.pending=()=>{S.dirty=false;return go();};return note('warn','保存していない変更があります。残すときは、閉じてから保存してください。',btn('discard','変更を捨てて進む'));}
+  return go();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!S.busy)fire(b.dataset.a,b.dataset.x);});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='fq'){S.q=t.value;return drawRows();}
+  if(t.id==='fs'){S.fs=t.value;return drawRows();}
+  if(t.id==='answer'){S.answer=t.value;if(S.preview){S.preview=null;$('#pv').innerHTML='';}return;}
+  if(t.id==='vu')$('#vres').textContent='';
+  if(t.closest('#gin')&&$('#gout')){$('#gout').remove();note('warn','日時かフォームを変えました。案内文を作り直してください。');}
+  if(t.closest('[data-d]'))S.dirty=true;
+});
+window.addEventListener('beforeunload',e=>{if(S.dirty)e.preventDefault();});
+$('#main').innerHTML=`<div class='panel'><p>案件を読み込んでいます。</p></div>`;
+fire('list','');
+</script>
+</body>
+</html>
