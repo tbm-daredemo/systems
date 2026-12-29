@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang='ja'>
+<head><!--daredemo--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src https://script.google.com https://accounts.google.com https://www.google.com"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="dm-stamp" content="d7a9bf611dc2"><script>(function(){document.addEventListener("submit",function(e){e.preventDefault();});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(h.charAt(0)==="#"){e.preventDefault();var t=h.length>1&&document.getElementById(h.slice(1));if(t)t.scrollIntoView();}else if(/^https?:/i.test(h)){a.target="_blank";a.rel="noopener";}});function say(v){var w=window;while(w!==w.parent){w=w.parent;try{w.postMessage({__dmapp:"ready",v:v||0},"*");}catch(x){}}}function text(e){return String(e&&e.message||e||"").replace(/^(?:Exception|Error): */,"");}var URL_="https://script.google.com/macros/s/AKfycbwXrgMCp8QPVjr91fqZexa4pv1Va803zLrQo-pX6ufHQBcNK6HD55tky_ga8KmsUkxlRg/exec",port=null,frame=null,wait=[],jobs={},n=0,bar=null,timer=0;function open_(){if(port)return;if(frame)frame.remove();frame=document.createElement("iframe");frame.title="接続";frame.style.cssText="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none";frame.src=URL_+"?mode=bridge";(document.body||document.documentElement).appendChild(frame);clearTimeout(timer);timer=setTimeout(ask,8000);}function ask(){if(port||bar||!document.body)return;bar=document.createElement("div");bar.setAttribute("role","alert");bar.style.cssText="position:fixed;z-index:2147483647;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:14px;background:#0055AD;color:#fff;font:700 16px/1.6 sans-serif";var s=document.createElement("span"),b=document.createElement("button");s.textContent="はじめに、Googleの許可が必要です。";b.type="button";b.textContent="許可する";b.style.cssText="min-height:44px;padding:0 20px;border:0;border-radius:4px;background:#fff;color:#0055AD;font:700 16px sans-serif;cursor:pointer";b.onclick=function(){s.textContent="開いたタブで許可したら、この画面に戻ってください。";window.open(URL_,"_blank");};bar.appendChild(s);bar.appendChild(b);document.body.appendChild(bar);}function back(){if(!port&&bar&&!document.hidden)open_();}document.addEventListener("visibilitychange",back);window.addEventListener("focus",back);window.addEventListener("message",function(e){var d=e.data;if(port||!d||d.__dmapp!=="port"||!e.ports[0]||!frame||!/^https:\/\/[\w-]+\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin))return;var s=e.source,mine=false;for(var i=0;s&&i<8;i++){if(s===frame.contentWindow){mine=true;break;}if(s===s.parent)break;s=s.parent;}if(!mine)return;port=e.ports[0];clearTimeout(timer);if(bar){bar.remove();bar=null;}port.onmessage=function(ev){var m=ev.data||{},j=jobs[m.id];if(!j)return;delete jobs[m.id];m.ok?j[0](m.data?JSON.parse(m.data):null):j[1](new Error(text(m.error)));};wait.splice(0).forEach(function(m){port.postMessage(m);});say();});window.callServer=function(name){var a=[].slice.call(arguments,1);return new Promise(function(ok,ng){var m={id:++n,name:name,args:JSON.stringify(a)};jobs[m.id]=[ok,ng];if(port)port.postMessage(m);else wait.push(m);});};if(document.body)open_();else document.addEventListener("DOMContentLoaded",open_);})();</script><!--/daredemo-->
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>備品貸出管理</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f6f8;color:#17212b;font:15px/1.6 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif}
+header{background:#fff;border-bottom:1px solid #d5dbe1}
+.bar{max-width:1280px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;flex:1 1 auto}
+main{max-width:1280px;margin:auto;padding:16px 20px 40px}
+button,input,select{font:inherit;min-height:40px;border-radius:6px}
+button{border:1px solid #9aa7b4;background:#fff;color:#17212b;padding:5px 16px;cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled){background:#edf3fa}
+button:disabled{color:#6b7682;background:#eceff2;border-color:#d5dbe1;cursor:not-allowed}
+button.primary{background:#0b5cad;border-color:#0b5cad;color:#fff}
+button.primary:hover:not(:disabled){background:#084a8c}
+button.primary:disabled{background:#6e8dad;border-color:#6e8dad;color:#fff}
+:focus-visible{outline:3px solid #74aee8;outline-offset:2px}
+input,select{border:1px solid #8895a2;background:#fff;color:#17212b;padding:5px 10px}
+.muted{color:#53606d;font-size:13px}
+.tools{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:12px}
+.tools label{display:grid;font-size:13px;font-weight:600}
+.tools input{width:280px;max-width:100%}
+#count{margin-left:auto}
+.notice{padding:10px 14px;margin-bottom:12px;border:1px solid #a9bfd6;border-left:4px solid #0b5cad;background:#fff;border-radius:4px;overflow-wrap:anywhere}
+.notice.ok{border-color:#8fc3a4;border-left-color:#187442}
+.notice.warn{border-color:#dfbd72;border-left-color:#a56600}
+.notice.error{border-color:#e0a0a0;border-left-color:#b42318}
+.state{background:#fff;border:1px solid #d5dbe1;border-radius:6px;padding:36px 20px;text-align:center}
+.state p{margin:0 0 12px}
+.wrap{background:#fff;border:1px solid #d5dbe1;border-radius:6px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e0e5ea;vertical-align:middle;overflow-wrap:anywhere}
+th{font-size:13px;background:#f8f9fb;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.date{white-space:nowrap}
+.badge{display:inline-block;font-weight:700;white-space:nowrap}
+.badge.free{color:#187442}.badge.lent{color:#0b5cad}.badge.check{color:#855000}
+.reason{display:block;font-size:12px}
+tr.overdue td{background:#fde8e8;color:#8f1717;border-bottom-color:#efc3c3}
+tr.overdue .badge{color:#8f1717}
+.actions{display:flex;gap:8px}
+dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;border:1px solid #aeb8c2;border-radius:8px;padding:22px;color:#17212b}
+dialog::backdrop{background:rgba(15,25,35,.45)}
+dialog h2{font-size:18px;margin:0 0 14px}
+dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0 0 16px;padding:12px 0;border-top:1px solid #d5dbe1;border-bottom:1px solid #d5dbe1}
+dt{color:#53606d}dd{margin:0;overflow-wrap:anywhere;font-weight:600}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600}
+.field input{width:100%}
+.req{color:#b42318;font-size:12px;margin-left:6px}
+.field input[aria-invalid=true]{border:2px solid #b42318}
+.err{color:#b42318;font-size:13px;margin:3px 0 0}
+.foot{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:760px){
+.bar,main{padding-left:12px;padding-right:12px}
+.tools label,.tools input,.tools select{width:100%}
+#count{margin-left:0}
+.wrap{border:0;background:transparent;overflow:visible}
+table,tbody,tr,td{display:block;width:100%}
+thead{display:none}
+tr{background:#fff;border:1px solid #d5dbe1;border-radius:6px;margin-bottom:10px;overflow:hidden}
+tr.overdue{border-color:#d99}
+td{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:6px 12px;border:0}
+td::before{content:attr(data-label);color:#53606d;font-size:13px}
+tr.overdue td::before{color:#8f1717}
+td.empty{display:none}
+.actions button{flex:1}
+}
+</style>
+</head>
+<body>
+<header><div class='bar'>
+<h1>備品貸出管理</h1>
+<span class='muted' id='fetched'>未取得</span>
+<button type='button' id='refresh'>更新</button>
+</div></header>
+<main>
+<div id='notice' class='notice' role='status' aria-live='polite' hidden></div>
+<div id='warnings' class='notice warn' hidden></div>
+<div id='state' class='state' role='status'><p id='stateText'>読み込み中です。</p><button type='button' id='reload' hidden>再読込</button></div>
+<section id='list' aria-label='備品一覧' hidden>
+<div class='tools'>
+<label>検索<input id='query' type='search' placeholder='管理番号・品名・場所・借用者'></label>
+<label>状態<select id='filter'><option value=''>すべて</option><option>期限超過</option><option>貸出中</option><option>貸出可</option><option>要確認</option></select></label>
+<span class='muted' id='count' aria-live='polite'></span>
+</div>
+<div class='wrap' id='tableWrap'><table><thead><tr><th scope='col'>管理番号</th><th scope='col'>品名</th><th scope='col'>置き場所</th><th scope='col'>状態</th><th scope='col'>借用者</th><th scope='col'>貸出日</th><th scope='col'>返却予定日</th><th scope='col'>操作</th></tr></thead><tbody id='rows'></tbody></table></div>
+<div class='state' id='noMatch' hidden><p>条件に合う備品はありません。</p><button type='button' id='clear'>条件を解除</button></div>
+</section>
+</main>
+
+<dialog id='panel' aria-labelledby='panelTitle'>
+<form id='form' novalidate>
+<h2 id='panelTitle'></h2>
+<div id='panelNotice' class='notice' role='alert' hidden></div>
+<dl id='details'></dl>
+<div id='inputs'>
+<div class='field'><label for='borrower'>借用者<span class='req'>必須</span></label><input id='borrower' maxlength='100' autocomplete='off' aria-describedby='borrowerErr'><p class='err' id='borrowerErr'></p></div>
+<div class='field'><label for='loanDate'>貸出日<span class='req'>必須</span></label><input id='loanDate' type='date' aria-describedby='loanDateErr'><p class='err' id='loanDateErr'></p></div>
+<div class='field'><label for='dueDate'>返却予定日<span class='req'>必須</span></label><input id='dueDate' type='date' aria-describedby='dueDateErr'><p class='err' id='dueDateErr'></p></div>
+</div>
+<div class='foot'><button type='button' id='cancel'>キャンセル</button><button type='submit' class='primary' id='submit'></button></div>
+</form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  const $ = function (id) { return document.getElementById(id); };
+  const FIELDS = ['borrower', 'loanDate', 'dueDate'];
+  const BADGE = { '貸出可': 'free', '貸出中': 'lent', '期限超過': 'late', '要確認': 'check' };
+  let items = [];
+  let loading = false;
+  let panel = null;
+
+  function el(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function show(id, text, type) {
+    $(id).textContent = text || '';
+    $(id).className = 'notice ' + (type || '');
+    $(id).hidden = !text;
+  }
+
+  function call(name, arg) {
+    let timer;
+    const limit = new Promise(function (resolve, reject) {
+      timer = setTimeout(function () { reject(new Error('timeout')); }, 60000);
+    });
+    const request = arg === undefined ? callServer(name) : callServer(name, arg);
+    return Promise.race([request, limit]).then(function (res) {
+      if (!res || typeof res.ok !== 'boolean') throw new Error('response');
+      return res;
+    }).finally(function () { clearTimeout(timer); });
+  }
+
+  function newId() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) {
+      return b.toString(16).padStart(2, '0');
+    }).join('');
+  }
+
+  function todayJst() {
+    const parts = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+    return parts.year + '-' + parts.month + '-' + parts.day;
+  }
+
+  function showState(text, canReload) {
+    $('stateText').textContent = text;
+    $('reload').hidden = !canReload;
+    $('state').hidden = false;
+    $('list').hidden = true;
+    show('warnings', '');
+  }
+
+  function denied(message) {
+    items = [];
+    $('rows').replaceChildren();
+    $('fetched').textContent = '未取得';
+    show('notice', '');
+    showState(message, true);
+  }
+
+  async function load() {
+    if (loading) return false;
+    loading = true;
+    $('refresh').disabled = true;
+    $('refresh').textContent = '読み込み中';
+    $('list').inert = true;
+    if ($('list').hidden) showState('読み込み中です。', false);
+    try {
+      const res = await call('getInventory');
+      if (!res.ok) {
+        if (res.code === 'DENIED') denied(res.message);
+        else showState(res.code === 'CONFIG' ? res.message : '一覧を読み込めませんでした。もう一度試してください。', true);
+        return false;
+      }
+      items = res.items;
+      $('fetched').textContent = '最終取得 ' + res.fetchedAt;
+      show('warnings', res.warnings.join(' '), 'warn');
+      if (!items.length) {
+        $('stateText').textContent = '登録済みの備品はありません';
+        $('reload').hidden = true;
+        $('state').hidden = false;
+        $('list').hidden = true;
+      } else {
+        $('state').hidden = true;
+        $('list').hidden = false;
+        render();
+      }
+      return true;
+    } catch (e) {
+      showState('一覧を読み込めませんでした。通信状態を確認して、もう一度試してください。', true);
+      return false;
+    } finally {
+      loading = false;
+      $('refresh').disabled = false;
+      $('refresh').textContent = '更新';
+      $('list').inert = false;
+    }
+  }
+
+  function cell(row, label, value, className) {
+    const td = el('td', value, className);
+    td.dataset.label = label;
+    if (!value) td.classList.add('empty');
+    row.appendChild(td);
+    return td;
+  }
+
+  function render() {
+    const query = $('query').value.trim().toLowerCase();
+    const status = $('filter').value;
+    const shown = items.filter(function (i) {
+      return (!status || i.status === status) &&
+        (!query || [i.itemId, i.name, i.place, i.borrower].join(' ').toLowerCase().includes(query));
+    });
+    $('rows').replaceChildren.apply($('rows'), shown.map(function (i) {
+      const row = el('tr');
+      if (i.status === '期限超過') row.className = 'overdue';
+      cell(row, '管理番号', i.itemId);
+      cell(row, '品名', i.name);
+      cell(row, '置き場所', i.place);
+      const state = cell(row, '状態', '');
+      state.classList.remove('empty');
+      const box = el('div');
+      box.appendChild(el('span', i.status, 'badge ' + BADGE[i.status]));
+      if (i.reason) box.appendChild(el('span', i.reason, 'reason'));
+      state.appendChild(box);
+      cell(row, '借用者', i.borrower);
+      cell(row, '貸出日', i.loanDate.replaceAll('-', '/'), 'date');
+      cell(row, '返却予定日', i.dueDate.replaceAll('-', '/'), 'date');
+      const op = cell(row, '操作', '');
+      op.classList.remove('empty');
+      const actions = el('div', undefined, 'actions');
+      const loan = el('button', '貸出');
+      loan.type = 'button';
+      loan.disabled = !i.canLoan;
+      loan.setAttribute('aria-label', i.itemId + ' ' + i.name + 'の貸出');
+      loan.addEventListener('click', function () { openPanel('loan', i); });
+      actions.appendChild(loan);
+      if (i.canReturn) {
+        const back = el('button', '返却');
+        back.type = 'button';
+        back.setAttribute('aria-label', i.itemId + ' ' + i.name + 'の返却');
+        back.addEventListener('click', function () { openPanel('return', i); });
+        actions.appendChild(back);
+      }
+      op.appendChild(actions);
+      return row;
+    }));
+    $('count').textContent = shown.length + '件を表示（全' + items.length + '件）';
+    $('tableWrap').hidden = !shown.length;
+    $('noMatch').hidden = Boolean(shown.length);
+  }
+
+  function openPanel(kind, item) {
+    if (loading || panel) return;
+    show('notice', '');
+    panel = { kind: kind, item: item, requestId: newId(), payload: null, phase: 'edit' };
+    const isLoan = kind === 'loan';
+    $('panelTitle').textContent = isLoan ? '貸出を登録' : '返却を確認';
+    const details = [['管理番号', item.itemId], ['品名', item.name], ['置き場所', item.place]];
+    if (!isLoan) {
+      details.push(['借用者', item.borrower], ['貸出日', item.loanDate.replaceAll('-', '/')],
+        ['返却予定日', item.dueDate.replaceAll('-', '/')]);
+    }
+    $('details').replaceChildren();
+    details.forEach(function (d) {
+      $('details').appendChild(el('dt', d[0]));
+      $('details').appendChild(el('dd', d[1] || '不明'));
+    });
+    $('inputs').hidden = !isLoan;
+    $('borrower').value = '';
+    $('loanDate').value = todayJst();
+    $('dueDate').value = '';
+    fieldErrors({});
+    show('panelNotice', '');
+    renderPanel();
+    $('panel').showModal();
+    $(isLoan ? 'borrower' : 'submit').focus();
+  }
+
+  function renderPanel() {
+    const phase = panel.phase;
+    const working = phase === 'saving' || phase === 'checking';
+    const labels = {
+      edit: panel.kind === 'loan' ? '登録' : '返却を確定',
+      saving: '保存中',
+      uncertain: '保存結果を確認',
+      checking: '確認中',
+      unsaved: '同じ内容で再試行'
+    };
+    $('submit').textContent = labels[phase];
+    $('submit').disabled = working;
+    $('cancel').disabled = working;
+    $('cancel').textContent = phase === 'uncertain' ? '閉じて一覧を確認' : 'キャンセル';
+    FIELDS.forEach(function (f) { $(f).disabled = phase !== 'edit'; });
+  }
+
+  function setPhase(phase, message, type) {
+    panel.phase = phase;
+    show('panelNotice', message, type);
+    renderPanel();
+  }
+
+  function fieldErrors(errors) {
+    let first = null;
+    FIELDS.forEach(function (f) {
+      $(f + 'Err').textContent = errors[f] || '';
+      $(f).setAttribute('aria-invalid', errors[f] ? 'true' : 'false');
+      if (errors[f] && !first) first = $(f);
+    });
+    if (first) first.focus();
+    return Boolean(first);
+  }
+
+  function validate(p) {
+    const errors = {};
+    if (!p.borrower) errors.borrower = '借用者を入力してください。';
+    if (!p.loanDate) errors.loanDate = '正しい貸出日を入力してください。';
+    if (!p.dueDate) errors.dueDate = '正しい返却予定日を入力してください。';
+    if (p.loanDate && p.dueDate && p.dueDate < p.loanDate) {
+      errors.dueDate = '返却予定日は貸出日以降にしてください。';
+    }
+    return !fieldErrors(errors);
+  }
+
+  function closePanel() {
+    panel = null;
+    $('panel').close();
+  }
+
+  async function finish() {
+    const text = panel.kind === 'loan' ? '貸出を登録しました。' : '返却を登録しました。';
+    closePanel();
+    show('notice', text, 'ok');
+    if (!await load()) show('notice', '保存済み・一覧の再読込が必要です。もう一度登録する必要はありません。', 'warn');
+  }
+
+  async function handleFailure(res) {
+    if (res.code === 'DENIED') {
+      closePanel();
+      denied(res.message);
+    } else if (res.code === 'CONFLICT') {
+      closePanel();
+      show('notice', res.message, 'error');
+      await load();
+    } else if (res.code === 'UNCERTAIN') {
+      setPhase('uncertain', res.message, 'warn');
+    } else {
+      setPhase('edit', res.message, 'error');
+      fieldErrors(res.fields || {});
+    }
+  }
+
+  async function save() {
+    if (panel.phase === 'edit') {
+      if (panel.kind === 'loan') {
+        const p = {
+          itemId: panel.item.itemId, borrower: $('borrower').value.trim(),
+          loanDate: $('loanDate').value, dueDate: $('dueDate').value, requestId: panel.requestId
+        };
+        if (!validate(p)) return;
+        panel.payload = p;
+      } else {
+        panel.payload = { itemId: panel.item.itemId, loanId: panel.item.loanId, requestId: panel.requestId };
+      }
+    }
+    setPhase('saving', '');
+    let res;
+    try {
+      res = await call(panel.kind === 'loan' ? 'registerLoan' : 'registerReturn', panel.payload);
+    } catch (e) {
+      setPhase('uncertain', '応答がなく、保存できたか分かりません。「保存結果を確認」を押してください。', 'warn');
+      return;
+    }
+    if (res.ok) await finish();
+    else await handleFailure(res);
+  }
+
+  async function checkSaved() {
+    setPhase('checking', '');
+    let res;
+    try {
+      res = await call('getRequestStatus', { requestId: panel.requestId, kind: panel.kind });
+    } catch (e) {
+      setPhase('uncertain', '保存結果を確認できませんでした。通信状態を確認して、もう一度確認してください。', 'warn');
+      return;
+    }
+    if (res.ok && res.saved) {
+      await finish();
+    } else if (res.ok) {
+      setPhase('unsaved', 'まだ保存されていません。同じ内容で再試行できます。重複して登録されることはありません。', 'warn');
+    } else if (res.code === 'DENIED') {
+      await handleFailure(res);
+    } else {
+      setPhase('uncertain', res.message.replace('保存はしていません。', ''), 'warn');
+    }
+  }
+
+  async function cancelPanel() {
+    if (!panel || panel.phase === 'saving' || panel.phase === 'checking') return;
+    const needsReload = panel.phase === 'uncertain' || panel.phase === 'unsaved';
+    closePanel();
+    if (needsReload) {
+      show('notice', '保存結果が未確定のまま閉じました。登録し直す前に、一覧で状態を確認してください。', 'warn');
+      await load();
+    }
+  }
+
+  $('form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!panel || panel.phase === 'saving' || panel.phase === 'checking') return;
+    if (panel.phase === 'uncertain') checkSaved();
+    else save();
+  });
+  $('panel').addEventListener('cancel', function (event) {
+    event.preventDefault();
+    cancelPanel();
+  });
+  $('panel').addEventListener('close', function () {
+    if (panel) $('panel').showModal();
+  });
+  $('cancel').addEventListener('click', cancelPanel);
+  $('refresh').addEventListener('click', function () { show('notice', ''); load(); });
+  $('reload').addEventListener('click', function () { show('notice', ''); load(); });
+  $('query').addEventListener('input', render);
+  $('filter').addEventListener('change', render);
+  $('clear').addEventListener('click', function () {
+    $('query').value = '';
+    $('filter').value = '';
+    render();
+    $('query').focus();
+  });
+
+  if (document.readyState === 'complete') load();
+  else window.addEventListener('load', load);
+})();
+</script>
+</body>
+</html>
