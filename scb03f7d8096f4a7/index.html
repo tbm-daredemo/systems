@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head><!--daredemo--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src https://script.google.com https://accounts.google.com https://www.google.com"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="dm-stamp" content="38740195da28"><script>(function(){document.addEventListener("submit",function(e){e.preventDefault();});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(h.charAt(0)==="#"){e.preventDefault();var t=h.length>1&&document.getElementById(h.slice(1));if(t)t.scrollIntoView();}else if(/^https?:/i.test(h)){a.target="_blank";a.rel="noopener";}});function say(v){var w=window;while(w!==w.parent){w=w.parent;try{w.postMessage({__dmapp:"ready",v:v||0},"*");}catch(x){}}}function text(e){return String(e&&e.message||e||"").replace(/^(?:Exception|Error): */,"");}var URL_="https://script.google.com/macros/s/AKfycbyQsNhi1XPJfYF2a43ireVXwhsjtkow3J4pmZynAHrV-RTxEs-Pn-nuual8Gh4l-t_c5A/exec",port=null,frame=null,wait=[],jobs={},n=0,bar=null,timer=0;function open_(){if(port)return;if(frame)frame.remove();frame=document.createElement("iframe");frame.title="接続";frame.style.cssText="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none";frame.src=URL_+"?mode=bridge";(document.body||document.documentElement).appendChild(frame);clearTimeout(timer);timer=setTimeout(ask,8000);}function ask(){if(port||bar||!document.body)return;bar=document.createElement("div");bar.setAttribute("role","alert");bar.style.cssText="position:fixed;z-index:2147483647;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:14px;background:#0055AD;color:#fff;font:700 16px/1.6 sans-serif";var s=document.createElement("span"),b=document.createElement("button");s.textContent="はじめに、Googleの許可が必要です。";b.type="button";b.textContent="許可する";b.style.cssText="min-height:44px;padding:0 20px;border:0;border-radius:4px;background:#fff;color:#0055AD;font:700 16px sans-serif;cursor:pointer";b.onclick=function(){s.textContent="開いたタブで許可したら、この画面に戻ってください。";window.open(URL_,"_blank");};bar.appendChild(s);bar.appendChild(b);document.body.appendChild(bar);}function back(){if(!port&&bar&&!document.hidden)open_();}document.addEventListener("visibilitychange",back);window.addEventListener("focus",back);window.addEventListener("message",function(e){var d=e.data;if(port||!d||d.__dmapp!=="port"||!e.ports[0]||!frame||!/^https:\/\/[\w-]+\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin))return;var s=e.source,mine=false;for(var i=0;s&&i<8;i++){if(s===frame.contentWindow){mine=true;break;}if(s===s.parent)break;s=s.parent;}if(!mine)return;port=e.ports[0];clearTimeout(timer);if(bar){bar.remove();bar=null;}port.onmessage=function(ev){var m=ev.data||{},j=jobs[m.id];if(!j)return;delete jobs[m.id];m.ok?j[0](m.data?JSON.parse(m.data):null):j[1](new Error(text(m.error)));};wait.splice(0).forEach(function(m){port.postMessage(m);});say();});window.callServer=function(name){var a=[].slice.call(arguments,1);return new Promise(function(ok,ng){var m={id:++n,name:name,args:JSON.stringify(a)};jobs[m.id]=[ok,ng];if(port)port.postMessage(m);else wait.push(m);});};if(document.body)open_();else document.addEventListener("DOMContentLoaded",open_);})();</script><!--/daredemo-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>備品の貸し出し</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans JP",sans-serif;color:#0b1f33;background:#fff}
+header{padding:16px 24px;border-bottom:3px solid #0055ad}h1{margin:0;font-size:20px}
+main{padding:24px;max-width:960px}table{width:100%;border-collapse:collapse}th,td{padding:12px;border-bottom:1px solid #c9d7e6;text-align:left}
+th{background:#e1f0fa;font-size:14px}button{min-height:40px;padding:0 16px;border:1px solid #0055ad;border-radius:4px;background:#fff;color:#0055ad;font:inherit;font-weight:700;cursor:pointer}
+.late{color:#c5000f;font-weight:700}input{height:40px;border:1px solid #6b7f94;border-radius:4px;padding:0 8px;font:inherit}
+</style>
+</head>
+<body>
+<header><h1>備品の貸し出し</h1></header>
+<main><p id="msg" role="status">読み込んでいます</p><table><thead><tr><th>品名</th><th>置き場所</th><th>借りている人</th><th>返却予定</th><th></th></tr></thead><tbody id="rows"></tbody></table></main>
+<script>
+const rows = document.getElementById('rows'), msg = document.getElementById('msg');
+function draw(list) {
+  rows.replaceChildren(...list.map((x) => {
+    const tr = document.createElement('tr');
+    for (const v of [x.name, x.place, x.user || '—', x.due || '—']) { const td = document.createElement('td'); td.textContent = v; tr.append(td); }
+    const td = document.createElement('td'), b = document.createElement('button');
+    b.textContent = x.user ? '返却' : '貸し出す';
+    b.onclick = () => run(x.user ? callServer('giveBack', x.row) : callServer('lend', x.row, '総務 担当', '2027-01-08'));
+    td.append(b); tr.append(td); return tr;
+  }));
+  msg.textContent = list.filter((x) => x.user).length + '件を貸し出し中';
+}
+async function run(p) { try { draw(await p); } catch (e) { msg.textContent = e.message; } }
+run(callServer('getItems'));
+</script>
+</body>
+</html>
